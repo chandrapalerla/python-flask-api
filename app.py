@@ -34,9 +34,9 @@ def get_items():
 @app.route("/add", methods=["GET", "POST"])
 def add_item():
     if request.method == 'POST':
-        name = request.form('name')
-        price = request.form('price')
-        quantity = request.form('quantity')
+        name = request.form.get('name')
+        price = request.form.get('price')
+        quantity = request.form.get('quantity')
 
         conn = get_db_connection()
         conn.execute('INSERT INTO products (name, price, quantity) VALUES (?, ?, ?)',
